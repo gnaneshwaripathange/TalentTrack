@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TalentTrack - Athlete Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'athletes/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+        <h1>🏏 TalentTrack</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="{% url 'add_performance' %}">Add Performance</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <section class="cricket-banner">
+            <div class="cricket-decoration">🏏 🏆 🏏</div>
+            <h1>Athlete Dashboard</h1>
+            <h2 style="color:white;">Welcome, {{ athlete.full_name }}!</h2>
+            <p>Track your progress. Showcase your talent. Achieve greatness.</p>
+        </section>
+
+        <br>
+
+        <div class="card">
+            <h2>🏏 Your Player Profile</h2>
+
+            <div class="dashboard-grid">
+                <div>
+                    <p><strong>Name:</strong> {{ athlete.full_name }}</p>
+                    <p><strong>Age:</strong> {{ athlete.age }}</p>
+                    <p><strong>Location:</strong> {{ athlete.location }}</p>
+                </div>
+
+                <div>
+                    <p><strong>Role:</strong> {{ athlete.role }}</p>
+                    <p><strong>Batting Style:</strong> {{ athlete.batting_style }}</p>
+                    <p><strong>Bowling Style:</strong> {{ athlete.bowling_style }}</p>
+                    <p><strong>Experience:</strong> {{ athlete.experience }} years</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cricket-banner">
+            <h2 style="color:white;">🏆 Cricket Performance</h2>
+            <p>Every match is an opportunity to improve.</p>
+
+            <a href="{% url 'add_performance' %}" class="btn">
+                + Add Cricket Performance
+            </a>
+        </div>
+
+        <br>
+
+        <div class="card">
+            <h2>📊 Performance History</h2>
+
+            {% if performances %}
+            <div style="overflow-x:auto;">
+                <table border="1" cellpadding="12" cellspacing="0"
+                       style="width:100%; border-collapse:collapse; background:white;">
+
+                    <tr style="background:#101d3a; color:white;">
+                        <th>Match Date</th>
+                        <th>Matches</th>
+                        <th>Runs</th>
+                        <th>Wickets</th>
+                        <th>Batting Average</th>
+                        <th>Strike Rate</th>
+                        <th>Bowling Economy</th>
+                        <th>Approval Status</th>
+                    </tr>
+
+                    {% for performance in performances %}
+                    <tr>
+                        <td>{{ performance.match_date }}</td>
+                        <td>{{ performance.matches_played }}</td>
+                        <td>{{ performance.runs_scored }}</td>
+                        <td>{{ performance.wickets_taken }}</td>
+                        <td>{{ performance.batting_average }}</td>
+                        <td>{{ performance.strike_rate }}</td>
+                        <td>{{ performance.bowling_economy }}</td>
+                        <td>{{ performance.get_status_display }}</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+            </div>
+            {% else %}
+            <p>No performance records available yet.</p>
+            <p>Start adding your match statistics to showcase your talent!</p>
+            {% endif %}
+        </div>
+
+        <div class="cricket-decoration" style="text-align:center;">
+            🏏 🏏 🏏
+        </div>
+
+    </div>
+
+    <footer>
+        <p>TalentTrack | Discovering Tomorrow's Cricket Stars 🏆</p>
+    </footer>
+
+</body>
+</html>
+

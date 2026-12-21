@@ -1,0 +1,135 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coach Dashboard - TalentTrack</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'athletes/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+        <h1>🏏 TalentTrack</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="{% url 'coach_add_performance' %}">Add Performance</a>
+            <a href="{% url 'pending_performances' %}">Pending Reviews</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <section class="cricket-banner">
+            <div class="cricket-decoration">🏏 🏆 🏏</div>
+
+            <h1>Coach Dashboard</h1>
+
+            <h2 style="color:white;">
+                Welcome, Coach {{ coach.full_name }}!
+            </h2>
+
+            <p>Develop talent. Build champions. Inspire excellence.</p>
+        </section>
+
+        <br>
+
+        <div class="card">
+            <h2>👨‍🏫 Coach Profile</h2>
+
+            <p><strong>Name:</strong> {{ coach.full_name }}</p>
+            <p><strong>Location:</strong> {{ coach.location }}</p>
+            <p><strong>Specialization:</strong> {{ coach.specialization }}</p>
+            <p><strong>Experience:</strong> {{ coach.experience }} years</p>
+        </div>
+
+        <div class="cricket-banner">
+            <h2 style="color:white;">🏆 Cricket Academy Management</h2>
+            <p>Monitor athletes and track their cricket journey.</p>
+
+            <a href="{% url 'coach_add_performance' %}" class="btn">
+                + Add Cricket Performance
+            </a>
+        </div>
+
+        <br>
+
+        <h2>🏏 Registered Cricket Athletes</h2>
+
+        {% if athletes %}
+
+            {% for athlete in athletes %}
+
+                <div class="card">
+
+                    <h2>🏏 {{ athlete.full_name }}</h2>
+
+                    <div class="dashboard-grid">
+
+                        <div>
+                            <p><strong>Age:</strong> {{ athlete.age }}</p>
+                            <p><strong>Location:</strong> {{ athlete.location }}</p>
+                            <p><strong>Role:</strong> {{ athlete.role }}</p>
+                        </div>
+
+                        <div>
+                            <p><strong>Batting Style:</strong> {{ athlete.batting_style }}</p>
+                            <p><strong>Bowling Style:</strong> {{ athlete.bowling_style }}</p>
+                            <p><strong>Experience:</strong> {{ athlete.experience }} years</p>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <h3>📊 Performance Statistics</h3>
+
+                    {% if athlete.performances.all %}
+
+                        {% for performance in athlete.performances.all %}
+
+                            <div class="cricket-card">
+
+                                <h3>🏆 Match Performance</h3>
+
+                                <p><strong>Match Date:</strong> {{ performance.match_date }}</p>
+                                <p><strong>Matches Played:</strong> {{ performance.matches_played }}</p>
+                                <p><strong>Runs Scored:</strong> {{ performance.runs_scored }}</p>
+                                <p><strong>Wickets Taken:</strong> {{ performance.wickets_taken }}</p>
+                                <p><strong>Batting Average:</strong> {{ performance.batting_average }}</p>
+                                <p><strong>Strike Rate:</strong> {{ performance.strike_rate }}</p>
+                                <p><strong>Bowling Economy:</strong> {{ performance.bowling_economy }}</p>
+                                <p><strong>Approval Status:</strong> {{ performance.get_status_display }}</p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p>No performance records available yet.</p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card">
+                <p>No athletes registered yet.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <footer>
+        <p>TalentTrack | Discovering Tomorrow's Cricket Stars 🏆</p>
+    </footer>
+
+</body>
+</html>

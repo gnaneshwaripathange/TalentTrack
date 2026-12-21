@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TalentTrack - Discover Cricket Talent</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'athletes/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+        <h1>🏏 TalentTrack</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="/register/">Athlete Registration</a>
+            <a href="/coach/register/">Coach Registration</a>
+            <a href="/login/">Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <section class="cricket-banner">
+
+            <div class="cricket-decoration">
+                🏏 🏏 🏏
+            </div>
+
+            <h1>Welcome to TalentTrack!</h1>
+
+            <p>
+                Discover, Develop and Showcase Cricket Talent.
+            </p>
+
+            <p>
+                A platform connecting talented cricket athletes
+                with professional coaches.
+            </p>
+
+            <br>
+
+            <a href="/register/" class="btn">Join as Athlete</a>
+
+            <a href="/coach/register/" class="btn">Join as Coach</a>
+
+        </section>
+
+        <br>
+
+        <h2 style="text-align:center;">What TalentTrack Offers</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="cricket-card">
+                <div class="emoji">🏏</div>
+                <h3>Athlete Profiles</h3>
+                <p>Create your cricket profile and showcase your skills.</p>
+            </div>
+
+            <div class="cricket-card">
+                <div class="emoji">🏆</div>
+                <h3>Performance Tracking</h3>
+                <p>Track your cricket performance and achievements.</p>
+            </div>
+
+            <div class="cricket-card">
+                <div class="emoji">🎯</div>
+                <h3>Coach Connection</h3>
+                <p>Connect with coaches and develop your cricket career.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>🏏 TalentTrack | Discovering Tomorrow's Cricket Stars</p>
+    </footer>
+
+</body>
+</html>

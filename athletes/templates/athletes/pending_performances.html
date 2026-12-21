@@ -1,0 +1,66 @@
+
+
+\<!DOCTYPE html>
+
+\<html> \<head>     \<title>Pending Performances - TalentTrack\</title>     {% load static %}     \<link rel="stylesheet" href="{% static 'athletes/style.css' %}"> \</head> \<body>
+
+```
+<nav>
+    <h1>🏏 TalentTrack</h1>
+    <div>
+        <a href="{% url 'coach_dashboard' %}">Coach Dashboard</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="cricket-banner">
+        <h1>Pending Performance Reviews</h1>
+        <p>Review athlete performances and verify their achievements.</p>
+    </section>
+
+    <br>
+
+    {% if performances %}
+        {% for performance in performances %}
+            <div class="card">
+                <h2>{{ performance.athlete.full_name }}</h2>
+
+                <p><strong>Match Date:</strong> {{ performance.match_date }}</p>
+                <p><strong>Matches:</strong> {{ performance.matches_played }}</p>
+                <p><strong>Runs:</strong> {{ performance.runs_scored }}</p>
+                <p><strong>Wickets:</strong> {{ performance.wickets_taken }}</p>
+                <p><strong>Batting Average:</strong> {{ performance.batting_average }}</p>
+                <p><strong>Strike Rate:</strong> {{ performance.strike_rate }}</p>
+                <p><strong>Bowling Economy:</strong> {{ performance.bowling_economy }}</p>
+
+                <p><strong>Status:</strong> {{ performance.get_status_display }}</p>
+
+                <form method="POST" action="{% url 'approve_performance' performance.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Approve</button>
+                </form>
+
+                <form method="POST" action="{% url 'reject_performance' performance.id %}">
+                    {% csrf_token %}
+                    <button type="submit" style="background-color:#dc2626;">Reject</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <h2>No Pending Performances</h2>
+            <p>There are currently no submissions waiting for approval.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+<footer>
+    <p>TalentTrack | Discovering Tomorrow's Cricket Stars 🏆</p>
+</footer>
+```
+
+\</body>
+\</html>

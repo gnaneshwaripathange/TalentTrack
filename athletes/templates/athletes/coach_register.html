@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TalentTrack - Coach Registration</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'athletes/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+        <h1>🏏 TalentTrack</h1>
+        <a href="/">Home</a>
+    </nav>
+
+    <div class="container">
+
+        <section class="cricket-banner">
+            <div class="cricket-decoration">🏏 🏆 🏏</div>
+
+            <h1>Join Our Coaching Team!</h1>
+
+            <p>
+                Inspire athletes, develop skills and build future cricket champions.
+            </p>
+        </section>
+
+        <br>
+
+        <div class="card" style="max-width:650px; margin:25px auto;">
+
+            <h2 style="text-align:center;">
+                👨‍🏫 Coach Registration
+            </h2>
+
+            <p style="text-align:center;">
+                Create your professional coaching profile.
+            </p>
+
+            <form method="POST" autocomplete="off">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" style="width:100%;">
+                    Register as Coach
+                </button>
+            </form>
+
+            <hr>
+
+            <p style="text-align:center;">
+                Already registered?
+                <a href="{% url 'login' %}">Login here</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        TalentTrack | Discovering Tomorrow's Cricket Stars 🏆
+    </footer>
+
+</body>
+</html>
+

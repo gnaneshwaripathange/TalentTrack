@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TalentTrack - Login</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'athletes/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+        <h1>🏏 TalentTrack</h1>
+        <a href="/">Home</a>
+    </nav>
+
+    <div class="container">
+
+        <section class="cricket-banner">
+            <div class="cricket-decoration">🏏 🏆 🏏</div>
+            <h1>Welcome Back!</h1>
+            <p>Continue your cricket journey with TalentTrack.</p>
+        </section>
+
+        <br>
+
+        <div class="card" style="max-width:500px; margin:25px auto;">
+
+            <h2 style="text-align:center;">🔐 Login</h2>
+
+            {% if error %}
+                <p style="color:red; text-align:center;">
+                    {{ error }}
+                </p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Username:</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+
+                <label>Password:</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" style="width:100%;">
+                    Login
+                </button>
+
+            </form>
+
+            <hr>
+
+            <p style="text-align:center;">
+                New Athlete?
+                <a href="/register/">Register Here</a>
+            </p>
+
+            <p style="text-align:center;">
+                New Coach?
+                <a href="/coach/register/">Register Here</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        TalentTrack | Discovering Tomorrow's Cricket Stars 🏆
+    </footer>
+
+</body>
+</html>
+

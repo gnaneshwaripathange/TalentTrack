@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TalentTrack - Add Cricket Performance</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'athletes/style.css' %}">
+</head>
+
+<body>
+
+    <nav>
+        <h1>🏏 TalentTrack</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <section class="cricket-banner">
+            <div class="cricket-decoration">🏏 🏆 🏏</div>
+
+            <h1>Add Cricket Performance</h1>
+
+            <p>
+                Every match tells a story. Record your achievements
+                and showcase your cricket journey.
+            </p>
+        </section>
+
+        <br>
+
+        <div class="card" style="max-width:650px; margin:25px auto;">
+
+            <h2 style="text-align:center;">
+                📊 Match Performance Details
+            </h2>
+
+            <p style="text-align:center;">
+                Enter your match statistics below.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" style="width:100%;">
+                    Submit Performance
+                </button>
+            </form>
+
+            <hr>
+            <p style="text-align:center;">
+
+                {% if request.user.athlete %}
+                  <a href="{% url 'dashboard' %}">
+                    ← Back to Athlete Dashboard
+                  </a>
+
+            {% elif request.user.coach %}
+                <a href="{% url 'coach_dashboard' %}">
+                    ← Back to Coach Dashboard
+                </a>
+    {% endif %}
+
+            </p>
+            
+
+        </div>
+
+    </div>
+
+    <footer>
+        TalentTrack | Discovering Tomorrow's Cricket Stars 🏆
+    </footer>
+
+</body>
+</html>
